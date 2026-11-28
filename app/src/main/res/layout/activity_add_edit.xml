@@ -9,7 +9,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="32dp">
-
         <TextView
             android:id="@+id/formTitle"
             android:layout_width="match_parent"
@@ -40,12 +39,34 @@
             android:hint="Price"
             android:inputType="numberDecimal" />
 
+        <ImageView
+            android:id="@+id/addEditImageView"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:scaleType="centerCrop"
+            android:contentDescription="Placemark image"
+            android:src="@drawable/ic_launcher_foreground" />
+
+        <ImageView
+            android:id="@+id/imageViewAdd"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:scaleType="centerCrop"
+            android:contentDescription="Selected image preview" />
+
         <Button
             android:id="@+id/saveButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Save" />
+
+        <Button
+            android:id="@+id/imagePickerButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Select Image" />
 
         <Button
             android:id="@+id/cancelButton"
