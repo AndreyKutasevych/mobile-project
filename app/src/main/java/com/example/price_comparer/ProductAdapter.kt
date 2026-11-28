@@ -1,8 +1,10 @@
 package com.example.price_comparer
 
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import timber.log.Timber
@@ -16,6 +18,9 @@ class ProductAdapter(
         val titleText: TextView = itemView.findViewById(R.id.titleText)
         val descriptionText: TextView = itemView.findViewById(R.id.descriptionText)
         val priceText: TextView = itemView.findViewById(R.id.priceText)
+        val productImage: ImageView =
+            itemView.findViewById(R.id.productImage)
+
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductViewHolder {
@@ -39,6 +44,16 @@ class ProductAdapter(
             Timber.d("Item long-pressed id=${product.id}")
             listener.onProductLongClick(product)
         }
+        val imageUri = product.imageUri?.let { Uri.parse(it) }
+
+        if (imageUri != null) {
+            holder.productImage.setImageURI(imageUri)
+        } else {
+            holder.productImage.setImageResource(
+                android.R.drawable.ic_menu_gallery
+            )
+        }
+
     }
 
     override fun getItemCount(): Int = products.size
