@@ -41,5 +41,12 @@
             android:textColor="@color/accent"
             android:textSize="16sp"
             android:textStyle="bold" />
+        <ImageView
+            android:id="@+id/productImage"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:layout_marginBottom="8dp"
+            android:adjustViewBounds="true"
+            android:scaleType="centerCrop" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
