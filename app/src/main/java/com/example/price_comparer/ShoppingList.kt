@@ -1,10 +1,13 @@
 package com.example.price_comparer
 
+import android.net.Uri
+import android.widget.ImageView
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicLong
 
 class ShoppingList(private val store: ProductXmlStore? = null) {
     private val products = ArrayList<Product>()
+    private lateinit var imagePreview: ImageView
     private val lastId = AtomicLong(0L)
 
     init {
@@ -20,23 +23,26 @@ class ShoppingList(private val store: ProductXmlStore? = null) {
     }
 
     fun create(product: Product) {
+        product.validate()
         product.id = lastId.incrementAndGet()
         products.add(product)
         Timber.i("Created product id=${product.id}, title=${product.title}")
         save()
     }
 
-    fun update(placemark: Product): Boolean {
-        val foundProduct = findOne(placemark.id)
+    fun update(product: Product): Boolean {
+        product.validate()
+        val foundProduct = findOne(product.id)
         return if (foundProduct != null) {
-            foundProduct.title = placemark.title
-            foundProduct.description = placemark.description
-            foundProduct.price = placemark.price
-            Timber.i("Updated product id=${placemark.id}")
+            foundProduct.title = product.title
+            foundProduct.description = product.description
+            foundProduct.price = product.price
+            foundProduct.imageUri = product.imageUri
+            Timber.i("Updated product id=${product.id}")
             save()
             true
         } else {
-            Timber.w("Update failed: id=${placemark.id} not found")
+            Timber.w("Update failed: id=${product.id} not found")
             false
         }
     }
