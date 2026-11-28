@@ -7,10 +7,10 @@
     android:fitsSystemWindows="true">
 
     <TextView
-        android:id="@+id/productsTitle"
+        android:id="@+id/sTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Products"
+        android:text="List of products"
         android:textSize="28sp"
         android:textStyle="bold" />
 
