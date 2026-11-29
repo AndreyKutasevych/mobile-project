@@ -9,9 +9,35 @@ import com.example.price_comparer.views.product.ProductView
 import timber.log.Timber
 
 class ProductListPresenter(private val view: ProductListView) {
+    private var searchQuery = ""
+    private var departmentFilter: String? = null
 
     fun loadProducts() {
-        view.showProducts(AppData.products.findAll())
+        val all = AppData.products.findAll()
+        val filtered = all.filter { product ->
+            (departmentFilter == null || product.department == departmentFilter) &&
+                    (searchQuery.isBlank() || product.title.contains(searchQuery, ignoreCase = true))
+        }
+
+        when {
+            all.isEmpty() -> view.showEmptyState("No products yet", "Press + to add your first product")
+            filtered.isEmpty() -> view.showEmptyState("No matches", "Try another search or department")
+            else -> view.showProducts(filtered)
+        }
+    }
+
+    fun doSearch(query: String) {
+        searchQuery = query.trim()
+        loadProducts()
+    }
+
+    fun doFilterDepartment(department: String?) {
+        departmentFilter = department
+        loadProducts()
+    }
+
+    fun doAddProduct() {
+        view.startActivity(Intent(view, ProductView::class.java))
     }
 
     fun doEditProduct(product: Product, sharedImage: View) {
