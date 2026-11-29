@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">Price-comparer</string>
+    <string-array name="departments">
+        <item>Dairy</item>
+        <item>Meat &amp; Fish</item>
+        <item>Fruit &amp; Veg</item>
+        <item>Bakery</item>
+        <item>Frozen</item>
+        <item>Drinks</item>
+        <item>Household</item>
+        <item>Other</item>
+    </string-array>
 </resources>

@@ -2,6 +2,8 @@ package com.example.price_comparer.views.product
 
 import android.net.Uri
 import android.os.Bundle
+import android.widget.ArrayAdapter
+import android.widget.AutoCompleteTextView
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
@@ -20,25 +22,34 @@ class ProductView : AppCompatActivity() {
     private lateinit var priceInput: EditText
     private lateinit var imagePreview: ImageView
 
+    private lateinit var departmentInput: AutoCompleteTextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_edit)
+        departmentInput = findViewById(R.id.departmentInput)
+        val departments = resources.getStringArray(R.array.departments)
+        departmentInput.setAdapter(
+            ArrayAdapter(
+                this,
+                android.R.layout.simple_list_item_1,
+                departments
+            )
+        )
 
-        // Initialising the various controls
         titleInput = findViewById(R.id.titleInput)
         descriptionInput = findViewById(R.id.descriptionInput)
         priceInput = findViewById(R.id.priceInput)
         imagePreview = findViewById(R.id.imageViewAdd)
 
-        // Create the presenter (it reads the intent and may call showProduct)
         presenter = ProductPresenter(this)
 
-        // Establishing event handlers: defer all decisions to the presenter
         findViewById<Button>(R.id.saveButton).setOnClickListener {
             presenter.doAddOrSave(
                 titleInput.text.toString().trim(),
                 descriptionInput.text.toString().trim(),
-                priceInput.text.toString()
+                priceInput.text.toString(),
+                departmentInput.text.toString()
             )
         }
         findViewById<Button>(R.id.cancelButton).setOnClickListener { presenter.doCancel() }
@@ -51,6 +62,7 @@ class ProductView : AppCompatActivity() {
         titleInput.setText(product.title)
         descriptionInput.setText(product.description)
         priceInput.setText(product.price.toString())
+        departmentInput.setText(product.department, false)
         updateImage(product.imageUri?.let { Uri.parse(it) })
     }
 
