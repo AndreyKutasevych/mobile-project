@@ -12,6 +12,8 @@ import kotlin.random.Random
 import android.net.Uri
 import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
+import com.example.price_comparer.main.AppData
+import com.example.price_comparer.models.Product
 
 class AddEditActivity : AppCompatActivity() {
 

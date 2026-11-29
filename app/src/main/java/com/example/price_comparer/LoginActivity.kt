@@ -7,6 +7,8 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.price_comparer.main.AppData
+import com.example.price_comparer.models.CloudSync
 import com.google.firebase.auth.FirebaseAuth
 import timber.log.Timber
 

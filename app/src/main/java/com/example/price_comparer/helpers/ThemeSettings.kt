@@ -1,4 +1,4 @@
-package com.example.price_comparer
+package com.example.price_comparer.helpers
 
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate

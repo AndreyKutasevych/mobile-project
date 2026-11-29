@@ -7,6 +7,8 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import com.example.price_comparer.helpers.ThemeSettings
+import com.example.price_comparer.main.AppData
 import com.google.firebase.auth.FirebaseAuth
 import timber.log.Timber
 

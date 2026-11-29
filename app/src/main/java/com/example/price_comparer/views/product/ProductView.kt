@@ -1,0 +1,72 @@
+package com.example.price_comparer.views.product
+
+import android.net.Uri
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.example.price_comparer.R
+import com.example.price_comparer.models.Product
+
+class ProductView : AppCompatActivity() {
+
+    private lateinit var presenter: ProductPresenter
+
+    private lateinit var titleInput: EditText
+    private lateinit var descriptionInput: EditText
+    private lateinit var priceInput: EditText
+    private lateinit var imagePreview: ImageView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_add_edit)
+
+        // Initialising the various controls
+        titleInput = findViewById(R.id.titleInput)
+        descriptionInput = findViewById(R.id.descriptionInput)
+        priceInput = findViewById(R.id.priceInput)
+        imagePreview = findViewById(R.id.imageViewAdd)
+
+        // Create the presenter (it reads the intent and may call showProduct)
+        presenter = ProductPresenter(this)
+
+        // Establishing event handlers: defer all decisions to the presenter
+        findViewById<Button>(R.id.saveButton).setOnClickListener {
+            presenter.doAddOrSave(
+                titleInput.text.toString().trim(),
+                descriptionInput.text.toString().trim(),
+                priceInput.text.toString()
+            )
+        }
+        findViewById<Button>(R.id.cancelButton).setOnClickListener { presenter.doCancel() }
+        findViewById<Button>(R.id.imagePickerButton).setOnClickListener { presenter.doSelectImage() }
+    }
+
+    fun showProduct(product: Product) {
+        findViewById<TextView>(R.id.formTitle).text = "Edit Product"
+        titleInput.setText(product.title)
+        descriptionInput.setText(product.description)
+        priceInput.setText(product.price.toString())
+        updateImage(product.imageUri?.let { Uri.parse(it) })
+    }
+
+    fun updateImage(uri: Uri?) {
+        if (uri != null) {
+            imagePreview.setImageURI(uri)
+        } else {
+            imagePreview.setImageResource(android.R.drawable.ic_menu_gallery)
+        }
+    }
+
+    fun showMessage(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    }
+
+    fun showError(message: String) {
+        titleInput.error = message
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+    }
+}

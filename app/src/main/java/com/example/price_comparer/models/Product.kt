@@ -1,4 +1,4 @@
-package com.example.price_comparer
+package com.example.price_comparer.models
 
 data class Product (
     var id: Long = 0L,

@@ -1,4 +1,4 @@
-package com.example.price_comparer
+package com.example.price_comparer.views.productlist
 
 import android.net.Uri
 import android.view.LayoutInflater
@@ -7,6 +7,8 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.example.price_comparer.R
+import com.example.price_comparer.models.Product
 import timber.log.Timber
 
 class ProductAdapter(

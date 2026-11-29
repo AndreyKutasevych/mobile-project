@@ -7,6 +7,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.price_comparer.main.AppData
+import com.example.price_comparer.models.Product
+import com.example.price_comparer.views.productlist.OnProductListener
+import com.example.price_comparer.views.productlist.ProductAdapter
 import timber.log.Timber
 
 class ProductListActivity : AppCompatActivity() {

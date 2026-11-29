@@ -1,12 +1,11 @@
-package com.example.price_comparer
+package com.example.price_comparer.models
 
-import android.net.Uri
 import android.widget.ImageView
+import com.google.gson.GsonBuilder
+import com.google.gson.reflect.TypeToken
 import timber.log.Timber
 import java.io.File
 import java.util.concurrent.atomic.AtomicLong
-import com.google.gson.GsonBuilder
-import com.google.gson.reflect.TypeToken
 
 class ShoppingList(private val file: File) {
     private val products = ArrayList<Product>()
