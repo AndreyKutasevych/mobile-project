@@ -14,11 +14,11 @@
         android:theme="@style/Theme.Pricecomparer">
 
         <activity
-            android:name=".AddEditActivity"
+            android:name=".views.product.ProductView"
             android:exported="false" />
 
         <activity
-            android:name=".ProductListActivity"
+            android:name=".views.productlist.ProductListView"
             android:exported="false" />
 
         <activity

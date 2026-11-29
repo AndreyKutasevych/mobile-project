@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import com.example.price_comparer.helpers.ThemeSettings
 import com.example.price_comparer.main.AppData
+import com.example.price_comparer.views.productlist.ProductListView
 import com.google.firebase.auth.FirebaseAuth
 import timber.log.Timber
 
@@ -24,7 +25,7 @@ class MainActivity : AppCompatActivity() {
         Timber.d("MainActivity created")
 
         findViewById<Button>(R.id.viewProductsButton).setOnClickListener {
-            startActivity(Intent(this, ProductListActivity::class.java))
+            startActivity(Intent(this, ProductListView::class.java))
         }
 
         findViewById<Button>(R.id.addProductButton).setOnClickListener {
