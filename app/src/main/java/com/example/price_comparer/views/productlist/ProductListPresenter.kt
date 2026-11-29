@@ -1,6 +1,8 @@
 package com.example.price_comparer.views.productlist
 
 import android.content.Intent
+import android.view.View
+import androidx.core.app.ActivityOptionsCompat
 import com.example.price_comparer.main.AppData
 import com.example.price_comparer.models.Product
 import com.example.price_comparer.views.product.ProductView
@@ -12,11 +14,13 @@ class ProductListPresenter(private val view: ProductListView) {
         view.showProducts(AppData.products.findAll())
     }
 
-    fun doEditProduct(product: Product) {
-        Timber.d("Editing product id=${product.id}")
+    fun doEditProduct(product: Product, sharedImage: View) {
         val intent = Intent(view, ProductView::class.java)
         intent.putExtra("id", product.id)
-        view.startActivity(intent)
+        val options = ActivityOptionsCompat.makeSceneTransitionAnimation(
+            view, sharedImage, sharedImage.transitionName
+        )
+        view.startActivity(intent, options.toBundle())
     }
 
     fun doRequestDelete(product: Product) {

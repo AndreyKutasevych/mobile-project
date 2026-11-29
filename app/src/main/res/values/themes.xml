@@ -16,6 +16,7 @@
         <item name="android:statusBarColor">@color/background</item>
         <item name="android:navigationBarColor">@color/background</item>
         <item name="android:windowLightStatusBar">@bool/light_status_bar</item>
+        <item name="android:windowActivityTransitions">true</item>
     </style>
     <style name="Theme.Pricecomparer.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/background</item>

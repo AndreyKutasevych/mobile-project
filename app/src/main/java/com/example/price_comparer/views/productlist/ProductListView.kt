@@ -1,6 +1,7 @@
 package com.example.price_comparer.views.productlist
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -34,8 +35,8 @@ class ProductListView : AppCompatActivity(), OnProductListener {
         presenter.loadProducts()
     }
 
-    override fun onProductClick(product: Product) {
-        presenter.doEditProduct(product)
+    override fun onProductClick(product: Product, image: View) {
+        presenter.doEditProduct(product, image)
     }
 
     override fun onProductLongClick(product: Product): Boolean {

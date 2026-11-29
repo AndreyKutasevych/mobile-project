@@ -32,6 +32,7 @@ class ProductPresenter(private val view: ProductView) {
     }
 
     fun doAddOrSave(title: String, description: String, priceText: String) {
+        view.supportFinishAfterTransition()
         product.title = title
         product.description = description
         product.price = priceText.toDoubleOrNull()

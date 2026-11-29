@@ -47,6 +47,7 @@ class ProductView : AppCompatActivity() {
 
     fun showProduct(product: Product) {
         findViewById<TextView>(R.id.formTitle).text = "Edit Product"
+        imagePreview.transitionName = "product_image_${product.id}"
         titleInput.setText(product.title)
         descriptionInput.setText(product.description)
         priceInput.setText(product.price.toString())
