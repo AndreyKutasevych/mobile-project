@@ -1,6 +1,7 @@
-package com.example.price_comparer
+package com.example.price_comparer.main
 
 import android.content.Context
+import com.example.price_comparer.models.ShoppingList
 import java.io.File
 
 object AppData {

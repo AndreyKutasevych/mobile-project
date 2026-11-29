@@ -1,9 +1,10 @@
-package com.example.price_comparer
+package com.example.price_comparer.models
 
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.FirebaseFirestore
 import timber.log.Timber
+
 data class CloudProductList(var products: List<Product> = emptyList())
 
 object CloudSync {

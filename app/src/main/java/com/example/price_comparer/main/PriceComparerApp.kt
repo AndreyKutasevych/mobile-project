@@ -1,6 +1,7 @@
-package com.example.price_comparer
+package com.example.price_comparer.main
 
 import android.app.Application
+import com.example.price_comparer.helpers.ThemeSettings
 import com.google.firebase.auth.FirebaseAuth
 import timber.log.Timber
 
