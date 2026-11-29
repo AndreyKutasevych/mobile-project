@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.gms.google-services") version "4.6.0" apply false
 }
 
 android {
@@ -40,4 +41,8 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     implementation("com.jakewharton.timber:timber:5.0.1")
     implementation("org.osmdroid:osmdroid-android:6.1.20")
+    implementation("com.google.code.gson:gson:2.13.2")
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
 }
