@@ -3,20 +3,43 @@ package com.example.price_comparer
 import android.net.Uri
 import android.widget.ImageView
 import timber.log.Timber
+import java.io.File
 import java.util.concurrent.atomic.AtomicLong
+import com.google.gson.GsonBuilder
+import com.google.gson.reflect.TypeToken
 
-class ShoppingList(private val store: ProductXmlStore? = null) {
+class ShoppingList(private val file: File) {
     private val products = ArrayList<Product>()
     private lateinit var imagePreview: ImageView
     private val lastId = AtomicLong(0L)
+    private val gson = GsonBuilder()
+        .setPrettyPrinting()
+        .create()
 
     init {
-        store?.let {
-            val loaded = it.load()
-            products.addAll(loaded)
-            lastId.set(loaded.maxOfOrNull { p -> p.id } ?: 0L)
-        }
+        load()
     }
+    private fun load() {
+        if (!file.exists()) return
+
+        val type = object : TypeToken<ArrayList<Product>>() {}.type
+
+        val loaded: ArrayList<Product> =
+            gson.fromJson(file.readText(), type) ?: arrayListOf()
+
+        products.clear()
+        products.addAll(loaded)
+
+        lastId.set(products.maxOfOrNull { it.id } ?: 0L)
+    }
+
+    private fun save() {
+        file.parentFile?.mkdirs()
+        file.writeText(gson.toJson(products))
+        CloudSync.upload(products)
+    }
+
+
 
     fun findAll(): List<Product> {
         return products
@@ -63,8 +86,10 @@ class ShoppingList(private val store: ProductXmlStore? = null) {
     fun findOne(id: Long): Product? {
         return products.find { p -> p.id == id }
     }
-
-    private fun save() {
-        store?.save(products)
+    fun replaceAll(newProducts: List<Product>) {
+        products.clear()
+        products.addAll(newProducts)
+        lastId.set(products.maxOfOrNull { it.id } ?: 0L)
+        save()
     }
 }

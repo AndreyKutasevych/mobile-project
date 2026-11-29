@@ -90,8 +90,17 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun openMain() {
-        AppData.initialize(this, auth.currentUser!!.uid)
-        startActivity(Intent(this, MainActivity::class.java))
-        finish()
+        val uid = auth.currentUser!!.uid
+        AppData.initialize(this, uid)
+
+        CloudSync.download { cloudProducts ->
+            if (cloudProducts != null) {
+                AppData.products.replaceAll(cloudProducts)
+            } else {
+                CloudSync.upload(AppData.products.findAll())
+            }
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+        }
     }
 }
