@@ -37,4 +37,17 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="Theme" />
+    <TextView
+        android:id="@+id/signedInText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/text_secondary" />
+    <Button
+        android:id="@+id/signOutButton"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Sign out" />
 </LinearLayout>
