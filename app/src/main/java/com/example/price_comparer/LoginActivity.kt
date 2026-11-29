@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.price_comparer.main.AppData
 import com.example.price_comparer.models.CloudSync
+import com.example.price_comparer.views.menu.MenuView
 import com.google.firebase.auth.FirebaseAuth
 import timber.log.Timber
 
@@ -101,7 +102,7 @@ class LoginActivity : AppCompatActivity() {
             } else {
                 CloudSync.upload(AppData.products.findAll())
             }
-            startActivity(Intent(this, MainActivity::class.java))
+            startActivity(Intent(this, MenuView::class.java))
             finish()
         }
     }
