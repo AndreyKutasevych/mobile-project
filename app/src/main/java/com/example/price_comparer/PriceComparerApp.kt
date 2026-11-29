@@ -1,6 +1,7 @@
 package com.example.price_comparer
 
 import android.app.Application
+import com.google.firebase.auth.FirebaseAuth
 import timber.log.Timber
 
 class PriceComparerApp : Application() {
@@ -10,6 +11,8 @@ class PriceComparerApp : Application() {
             Timber.plant(Timber.DebugTree())
         }
         ThemeSettings.applySaved(this)
-        AppData.init(this)
+        FirebaseAuth.getInstance().currentUser?.let { user ->
+            AppData.initialize(this, user.uid)
+        }
     }
 }
