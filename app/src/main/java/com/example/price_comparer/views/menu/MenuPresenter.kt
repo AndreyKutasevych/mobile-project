@@ -13,8 +13,6 @@ import timber.log.Timber
 class MenuPresenter(private val view: MenuView) {
 
     private val auth = FirebaseAuth.getInstance()
-
-    // Theme options: what the user sees, and the matching Android setting
     private val themeLabels = arrayOf("Light", "Dark", "Follow system")
     private val themeModes = intArrayOf(
         AppCompatDelegate.MODE_NIGHT_NO,

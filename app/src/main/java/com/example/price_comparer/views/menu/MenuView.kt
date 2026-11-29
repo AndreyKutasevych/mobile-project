@@ -23,8 +23,6 @@ class MenuView : AppCompatActivity() {
         findViewById<Button>(R.id.signOutButton).setOnClickListener { presenter.doRequestSignOut() }
     }
 
-    // ---- Methods the presenter calls ----
-
     fun showSignedInAs(email: String) {
         findViewById<TextView>(R.id.signedInText).text = "Signed in as $email"
     }
