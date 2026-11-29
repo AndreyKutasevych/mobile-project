@@ -31,9 +31,10 @@ class ProductPresenter(private val view: ProductView) {
         registerImagePickerCallback()
     }
 
-    fun doAddOrSave(title: String, description: String, priceText: String) {
+    fun doAddOrSave(title: String, description: String, priceText: String, department: String) {
         product.title = title
         product.description = description
+        product.department = department
         product.price = priceText.toDoubleOrNull()
             ?: ((Random.nextDouble(1.0, 10.0) * 100).toInt() / 100.0)
 

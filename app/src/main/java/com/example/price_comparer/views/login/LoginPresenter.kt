@@ -11,6 +11,8 @@ import com.google.firebase.auth.FirebaseAuth
 import timber.log.Timber
 
 class LoginPresenter(private val view: LoginView) {
+    var isLoading = false
+        private set
 
     private val auth = FirebaseAuth.getInstance()
 
@@ -53,6 +55,7 @@ class LoginPresenter(private val view: LoginView) {
     }
 
     fun doOpenMain() {
+        isLoading = true
         val uid = auth.currentUser!!.uid
         AppData.initialize(view, uid)
 
@@ -62,6 +65,7 @@ class LoginPresenter(private val view: LoginView) {
             } else {
                 CloudSync.upload(AppData.products.findAll())
             }
+            isLoading = false
             view.startActivity(Intent(view, MenuView::class.java))
             view.finish()
         }

@@ -38,10 +38,14 @@ class ProductAdapter(
         holder.descriptionText.text = product.description
         holder.priceText.text = String.format("€%.2f", product.price)
 
+        holder.productImage.transitionName = "product_image_${product.id}"
+
         holder.itemView.setOnClickListener {
-            Timber.d("Item tapped id=${product.id}")
-            listener.onProductClick(product)
+            listener.onProductClick(product, holder.productImage)
         }
+        holder.descriptionText.text =
+            if (product.department.isBlank()) product.description
+            else "${product.department} · ${product.description}"
         holder.itemView.setOnLongClickListener {
             Timber.d("Item long-pressed id=${product.id}")
             listener.onProductLongClick(product)

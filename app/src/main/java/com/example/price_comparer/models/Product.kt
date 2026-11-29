@@ -5,7 +5,8 @@ data class Product (
     var title: String = "",
     var price: Double = 0.0,
     var description: String = "",
-    var imageUri: String? = null
+    var imageUri: String? = null,
+    var department: String = "",
     )
 {
 fun validate() {

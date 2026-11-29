@@ -31,6 +31,20 @@
             android:hint="Description"
             android:inputType="textMultiLine"
             android:minLines="3" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/departmentLayout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.ExposedDropdownMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Department">
+
+            <AutoCompleteTextView
+                android:id="@+id/departmentInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <EditText
             android:id="@+id/priceInput"
