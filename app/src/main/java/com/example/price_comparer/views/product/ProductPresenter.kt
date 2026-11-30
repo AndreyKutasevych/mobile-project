@@ -1,5 +1,6 @@
 package com.example.price_comparer.views.product
 
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.result.ActivityResultLauncher
@@ -8,12 +9,14 @@ import com.example.price_comparer.main.AppData
 import com.example.price_comparer.models.Product
 import timber.log.Timber
 import kotlin.random.Random
+import com.example.price_comparer.views.editlocation.EditLocationView
 
 class ProductPresenter(private val view: ProductView) {
 
     var product = Product()
     var edit = false
     private lateinit var imageIntentLauncher: ActivityResultLauncher<Array<String>>
+    private lateinit var mapIntentLauncher: ActivityResultLauncher<Intent>
 
     init {
         val id = view.intent.getLongExtra("id", -1L)
@@ -29,7 +32,33 @@ class ProductPresenter(private val view: ProductView) {
             }
         }
         registerImagePickerCallback()
+        registerImagePickerCallback()
+        registerMapCallback()
     }
+    fun doSetLocation() {
+        val intent = Intent(view, EditLocationView::class.java)
+        if (product.hasLocation()) {
+            intent.putExtra("latitude", product.latitude!!)
+            intent.putExtra("longitude", product.longitude!!)
+        }
+        mapIntentLauncher.launch(intent)
+    }
+
+    private fun registerMapCallback() {
+        mapIntentLauncher =
+            view.registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+                if (result.resultCode == Activity.RESULT_OK) {
+                    result.data?.let { data ->
+                        product.latitude = data.getDoubleExtra("latitude", 0.0)
+                        product.longitude = data.getDoubleExtra("longitude", 0.0)
+                        Timber.i("Location set: ${product.latitude}, ${product.longitude}")
+                        view.showLocation(product.latitude, product.longitude)
+                    }
+                }
+            }
+    }
+
+
 
     fun doAddOrSave(title: String, description: String, priceText: String, department: String) {
         product.title = title

@@ -53,13 +53,20 @@
             android:hint="Price"
             android:inputType="numberDecimal" />
 
-        <ImageView
-            android:id="@+id/addEditImageView"
+        <TextView
+            android:id="@+id/locationText"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:scaleType="centerCrop"
-            android:contentDescription="Placemark image"
-            android:src="@drawable/ic_launcher_foreground" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="No shop location set"
+            android:textColor="@color/text_secondary" />
+
+        <Button
+            android:id="@+id/setLocationButton"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Set shop location" />
 
         <ImageView
             android:id="@+id/imageViewAdd"

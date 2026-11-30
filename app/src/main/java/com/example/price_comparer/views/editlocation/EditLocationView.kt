@@ -21,7 +21,8 @@ class EditLocationView : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Configuration.getInstance().userAgentValue = packageName
+        Configuration.getInstance().userAgentValue =
+            "PriceComparer/1.0 (SETU student project; github.com/AndreyKutasevych/mobile-project)"
         setContentView(R.layout.activity_edit_location)
 
         map = findViewById(R.id.map)
