@@ -26,6 +26,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".views.map.ProductMapView"
+            android:exported="false" />
+
+        <activity
             android:name=".views.login.LoginView"
             android:exported="true"
             android:theme="@style/Theme.Pricecomparer.Starting">

@@ -21,6 +21,7 @@ class MenuView : AppCompatActivity() {
         findViewById<Button>(R.id.addProductButton).setOnClickListener { presenter.doAddProduct() }
         findViewById<Button>(R.id.themeButton).setOnClickListener { presenter.doChooseTheme() }
         findViewById<Button>(R.id.signOutButton).setOnClickListener { presenter.doRequestSignOut() }
+        findViewById<Button>(R.id.viewMapButton).setOnClickListener { presenter.doViewMap() }
     }
 
     fun showSignedInAs(email: String) {
