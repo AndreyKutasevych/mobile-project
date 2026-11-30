@@ -12,18 +12,23 @@ import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.MapEventsOverlay
 import org.osmdroid.views.overlay.Marker
+import org.osmdroid.views.overlay.mylocation.MyLocationNewOverlay
+import org.osmdroid.views.overlay.mylocation.GpsMyLocationProvider
 
 class EditLocationView : AppCompatActivity() {
 
     private lateinit var presenter: EditLocationPresenter
     private lateinit var map: MapView
     private var marker: Marker? = null
+    private var myLocationOverlay: MyLocationNewOverlay? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Configuration.getInstance().userAgentValue =
             "PriceComparer/1.0 (SETU student project; github.com/AndreyKutasevych/mobile-project)"
         setContentView(R.layout.activity_edit_location)
+
+        findViewById<Button>(R.id.myLocationButton).setOnClickListener { presenter.doMyLocation() }
 
         map = findViewById(R.id.map)
         map.setTileSource(TileSourceFactory.MAPNIK)
@@ -53,6 +58,19 @@ class EditLocationView : AppCompatActivity() {
         map.controller.setCenter(GeoPoint(latitude, longitude))
     }
 
+    fun startMyLocation() {
+        val overlay = myLocationOverlay ?: MyLocationNewOverlay(GpsMyLocationProvider(this), map).also {
+            map.overlays.add(it)
+            myLocationOverlay = it
+        }
+        overlay.enableMyLocation()
+        showMessage("Finding your location…")
+        overlay.runOnFirstFix {
+            val location = overlay.myLocation ?: return@runOnFirstFix
+            runOnUiThread { presenter.doLocationFound(location.latitude, location.longitude) }
+        }
+    }
+
     fun showMarker(latitude: Double, longitude: Double) {
         val point = GeoPoint(latitude, longitude)
         val m = marker ?: Marker(map).also {
@@ -72,10 +90,12 @@ class EditLocationView : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         map.onResume()
+        myLocationOverlay?.enableMyLocation()
     }
 
     override fun onPause() {
         super.onPause()
         map.onPause()
+        myLocationOverlay?.disableMyLocation()
     }
 }
