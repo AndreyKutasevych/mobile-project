@@ -3,8 +3,10 @@ package com.example.price_comparer.views.map
 import android.content.Intent
 import com.example.price_comparer.main.AppData
 import com.example.price_comparer.models.Product
+import com.example.price_comparer.models.ShopFinder
 import com.example.price_comparer.views.editlocation.EditLocationPresenter
 import com.example.price_comparer.views.product.ProductView
+import com.example.price_comparer.R
 
 class ProductMapPresenter(private val view: ProductMapView) {
 
@@ -50,5 +52,21 @@ class ProductMapPresenter(private val view: ProductMapView) {
     }
     fun doReturn(){
         view.finish()
+    }
+
+    fun doFindShops() {
+        val (lat, lng) = view.getMapCentre()
+        view.showMessage("Searching for supermarkets…")
+
+        ShopFinder.findSupermarkets(lat, lng) { shops ->
+            when {
+                shops == null -> view.showMessage("Couldn't load shops – check your connection")
+                shops.isEmpty() -> view.showMessage("No supermarkets found within 2 km")
+                else -> {
+                    view.showShopMarkers(shops)
+                    view.showMessage("${shops.size} supermarkets found")
+                }
+            }
+        }
     }
 }

@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.price_comparer.R
 import com.example.price_comparer.helpers.showProductImage
 import com.example.price_comparer.models.Product
+import com.example.price_comparer.models.Shop
 import com.google.android.material.card.MaterialCardView
 import org.osmdroid.events.MapEventsReceiver
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
@@ -17,6 +18,7 @@ import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.MapEventsOverlay
 import org.osmdroid.views.overlay.Marker
+import androidx.core.content.ContextCompat
 
 class ProductMapView : AppCompatActivity() {
 
@@ -24,10 +26,12 @@ class ProductMapView : AppCompatActivity() {
     private lateinit var map: MapView
     private lateinit var card: MaterialCardView
     private val markers = mutableListOf<Marker>()
+    private val shopMarkers = mutableListOf<Marker>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_product_map)
+        findViewById<Button>(R.id.findShopsButton).setOnClickListener { presenter.doFindShops() }
 
         map = findViewById(R.id.map)
         map.setTileSource(TileSourceFactory.MAPNIK)
@@ -45,6 +49,30 @@ class ProductMapView : AppCompatActivity() {
         presenter = ProductMapPresenter(this)
         card.setOnClickListener { presenter.doOpenProduct() }
         findViewById<Button>(R.id.mapBackButton).setOnClickListener { presenter.doReturn() }
+    }
+
+    fun getMapCentre(): Pair<Double, Double> {
+        val centre = map.mapCenter
+        return centre.latitude to centre.longitude
+    }
+
+    fun showShopMarkers(shops: List<Shop>) {
+        map.overlays.removeAll(shopMarkers)
+        shopMarkers.clear()
+        val shopIcon = ContextCompat.getDrawable(this, org.osmdroid.library.R.drawable.marker_default)
+            ?.mutate()
+            ?.apply { setTint(ContextCompat.getColor(this@ProductMapView, R.color.accent)) }
+        for (shop in shops) {
+            val marker = Marker(map).apply {
+                position = GeoPoint(shop.latitude, shop.longitude)
+                title = shop.name
+                icon = shopIcon
+                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+            }
+            shopMarkers.add(marker)
+            map.overlays.add(marker)
+        }
+        map.invalidate()
     }
 
     override fun onResume() {
