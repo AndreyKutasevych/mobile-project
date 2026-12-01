@@ -11,6 +11,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.price_comparer.R
+import com.example.price_comparer.helpers.showProductImage
 import com.example.price_comparer.models.Product
 
 class ProductView : AppCompatActivity() {
@@ -54,6 +55,7 @@ class ProductView : AppCompatActivity() {
         }
         findViewById<Button>(R.id.cancelButton).setOnClickListener { presenter.doCancel() }
         findViewById<Button>(R.id.imagePickerButton).setOnClickListener { presenter.doSelectImage() }
+        findViewById<Button>(R.id.setLocationButton).setOnClickListener { presenter.doSetLocation() }
     }
 
     fun showProduct(product: Product) {
@@ -64,14 +66,19 @@ class ProductView : AppCompatActivity() {
         priceInput.setText(product.price.toString())
         departmentInput.setText(product.department, false)
         updateImage(product.imageUri?.let { Uri.parse(it) })
+        showLocation(product.latitude, product.longitude)
+    }
+
+    fun showLocation(latitude: Double?, longitude: Double?) {
+        findViewById<TextView>(R.id.locationText).text =
+            if (latitude != null && longitude != null)
+                "📍 %.4f, %.4f".format(latitude, longitude)
+            else
+                "No shop location set"
     }
 
     fun updateImage(uri: Uri?) {
-        if (uri != null) {
-            imagePreview.setImageURI(uri)
-        } else {
-            imagePreview.setImageResource(android.R.drawable.ic_menu_gallery)
-        }
+        imagePreview.showProductImage(uri)
     }
 
     fun showMessage(message: String) {

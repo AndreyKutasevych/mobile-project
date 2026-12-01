@@ -61,6 +61,8 @@ class ShoppingList(private val file: File) {
             foundProduct.price = product.price
             foundProduct.imageUri = product.imageUri
             foundProduct.department = product.department
+            foundProduct.latitude = product.latitude
+            foundProduct.longitude = product.longitude
             Timber.i("Updated product id=${product.id}")
             save()
             true

@@ -8,6 +8,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.price_comparer.R
+import com.example.price_comparer.helpers.showProductImage
 import com.example.price_comparer.models.Product
 import timber.log.Timber
 
@@ -53,7 +54,7 @@ class ProductAdapter(
         val imageUri = product.imageUri?.let { Uri.parse(it) }
 
         if (imageUri != null) {
-            holder.productImage.setImageURI(imageUri)
+            holder.productImage.showProductImage(product.imageUri?.let { Uri.parse(it) })
         } else {
             holder.productImage.setImageResource(
                 android.R.drawable.ic_menu_gallery

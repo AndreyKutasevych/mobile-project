@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import com.example.price_comparer.helpers.ThemeSettings
 import com.example.price_comparer.main.AppData
 import com.example.price_comparer.views.login.LoginView
+import com.example.price_comparer.views.map.ProductMapView
 import com.example.price_comparer.views.product.ProductView
 import com.example.price_comparer.views.productlist.ProductListView
 import com.google.firebase.auth.FirebaseAuth
@@ -26,6 +27,10 @@ class MenuPresenter(private val view: MenuView) {
 
     fun doViewProducts() {
         view.startActivity(Intent(view, ProductListView::class.java))
+    }
+
+    fun doViewMap() {
+        view.startActivity(Intent(view, ProductMapView::class.java))
     }
 
     fun doAddProduct() {
